@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        .rec {
+            display: grid;
+            width: 700px;
+            height: 320px;
+            border-radius: 10px;
+            border: 2px solid black;
+        }
+        .line {
+            display: flex;
+            gap: 10px;
+        }
+        .rec a {
+            margin-bottom: 240px;
+            margin-left: 20px;
+        }
+        .rec h1 {
+            margin-left: 20px;
+        }
+        .insert-temp {
+            width: 100px;
+            height: 40px;
+            border-radius: 10px;
+            border: 2px solid black;
+            justify-content: center;
+            align-items: center;
+            align-content: center;
+            margin-top: -200px;
+            margin-left: 20px;
+            text-align: center;
+        }
+        .from-unit {
+            width: 150px;
+            height: 40px;
+            border-radius: 10px;
+            border: 2px solid black;
+            text-align: center;
+            margin-top: -200px;
+            cursor: pointer;
+            background-color: white;
+        }
+        .to-unit {
+            width: 150px;
+            height: 40px;
+            border-radius: 10px;
+            border: 2px solid black;
+            text-align: center;
+            background-color: white;
+            margin-top: -200px;
+            cursor: pointer;
+        }
+        .convert {
+            width: 150px;
+            height: 40px;
+            border-radius: 10px;
+            border: 2px solid black;
+            text-align: center;
+            background-color: black;
+            color: white;
+            cursor: pointer;
+            margin-top: -200px;
+        }
+        .drop-down-from {
+            width: 150px;
+            height: 130px;
+            border: 2px solid black;
+            border-radius: 10px;
+            transition: opacity 0.5s ease;
+            opacity: 0;
+            display: grid;
+            margin-left: 130px;
+            margin-top: -157px;
+        }
+        .drop-down-from span {
+            margin-left: 10px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .drop-down-to {
+            width: 150px;
+            height: 130px;
+            border: 2px solid black;
+            border-radius: 10px;
+            display: grid;
+            transition: opacity 0.5s ease;
+            opacity: 0;
+            margin-top: -157px;
+            margin-left: 10px;
+        }
+        .drop-down-to span {
+            cursor: pointer;
+            margin-left: 10px;
+            margin-top: 10px;
+        }
+        .drop-down-from.show {
+            opacity: 1;
+        }
+        .drop-down-to.show {
+            opacity: 1;
+        }
+        .drop-down {
+            display: flex;
+        }
+    </style>
+    <link href="style.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>Temperature Converter</title>
+</head>
+<body>
+<div class="rec">
+    <h1>Temperature Converter</h1>
+    <a>Enter the temperature, select units and submit</a>
+    <div class="line">
+        <span class="insert-temp" id="put-temp">0.00</span>
+        <button class="from-unit" id="from-unit" onclick="selectFromUnit()">From Unit</button>
+        <button class="to-unit" id="to-unit" onclick="selectToUnit()">To Unit</button>
+        <button class="convert" id="convert" onclick="convertTemp()">Convert</button>
+    </div>
+    <div class="drop-down">
+        <div class="drop-down-from" id="drop-down-From">
+            <span>Fahrenheit</span>
+            <span>Celcius</span>
+            <span>Kelvin</span>
+        </div>
+        <div class="drop-down-to" id="drop-down-To">
+            <span>Fahrenheit</span>
+            <span>Celcius</span>
+            <span>Kelvin</span>
+        </div>
+    </div>
+    <div class="final-answer"></div>
+</div>
+
+<script>
+    const finalSay = document.getElementsByClassName("final-answer");
+    function selectFromUnit () {
+        const dropDownFrom = document.getElementById("drop-down-From");
+        dropDownFrom.classList.toggle("show");
+
+        const selectFrom = document.getElementById('from-unit');
+        selectFrom.addEventListener('blur', () => {
+            dropDownFrom.classList.remove("show");
+        })};
+    function selectToUnit () {
+        const dropDownTo = document.getElementById("drop-down-To");
+        dropDownTo.classList.toggle("show");
+
+        const selectTo = document.getElementById("to-unit");
+        selectTo.addEventListener('blur', () => {
+            dropDownTo.classList.remove("show");
+        })};
+    const fromPick = document.querySelectorAll(".drop-down-from span");
+    const toPick = document.querySelectorAll(".drop-down-to span");
+
+    fromPick.forEach(pick => {
+        pick.addEventListener('click', () => {
+                const selectButton = document.getElementById("from-unit");
+                selectButton.innerText = pick.innerText;
+        })});
+    toPick.forEach(pick => {
+        pick.addEventListener('click', () => {
+                const toButton = document.getElementById("to-unit");
+                toButton.innerText = pick.innerText;
+            })});
+
+    const insertTemp = document.getElementById("put-temp");
+    insertTemp.addEventListener('click', () => {
+        const inputTemp = document.createElement("input");
+        inputTemp.type = "text";
+        inputTemp.value = insertTemp.innerText;
+        inputTemp.className = insertTemp.className;
+        inputTemp.style.width = insertTemp.offsetWidth+"px";
+        inputTemp.style.height = insertTemp.offsetHeight+"px";
+
+        insertTemp.replaceWith(inputTemp);
+        inputTemp.focus();
+
+        inputTemp.addEventListener('blur', ()=> {
+            insertTemp.innerText = inputTemp.value;
+            inputTemp.replaceWith(insertTemp);
+        });
+    });
+
+    function convertTemp () {
+        const selectTo = document.getElementById("to-unit");
+        const selectFrom = document.getElementById("from-unit");
+
+        if (!selectTo.innerText === "From Unit" && !selectFrom.innerText === "To Unit"){
+            const answer = document.createElement("span");
+            const temp = document.getElementById("put-temp").innerText;
+            if (selectTo.innerText === selectFrom.innerText){
+                answer.innerText = `${temp} ${selectFrom.innerText} is ${temp} ${selectTo.innerText}`
+            }
+
+
+
+        }
+    }
+
+
+
+
+
+
+
+
+</script>
+</body>
+</html>
