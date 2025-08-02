@@ -1,0 +1,108 @@
+.rec {
+    display: grid;
+    width: 700px;
+    height: 320px;
+    border-radius: 10px;
+    border: 2px solid black;
+}
+.line {
+    display: flex;
+    gap: 10px;
+}
+.rec a {
+    margin-bottom: 240px;
+    margin-left: 20px;
+}
+.rec h1 {
+    margin-left: 20px;
+}
+.insert-temp {
+    width: 100px;
+    height: 40px;
+    border-radius: 10px;
+    border: 2px solid black;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    margin-top: -200px;
+    margin-left: 20px;
+    text-align: center;
+}
+.from-unit {
+    width: 150px;
+    height: 40px;
+    border-radius: 10px;
+    border: 2px solid black;
+    text-align: center;
+    margin-top: -200px;
+    cursor: pointer;
+    background-color: white;
+}
+.to-unit {
+    width: 150px;
+    height: 40px;
+    border-radius: 10px;
+    border: 2px solid black;
+    text-align: center;
+    background-color: white;
+    margin-top: -200px;
+    cursor: pointer;
+}
+.convert {
+    width: 150px;
+    height: 40px;
+    border-radius: 10px;
+    border: 2px solid black;
+    text-align: center;
+    background-color: black;
+    color: white;
+    cursor: pointer;
+    margin-top: -200px;
+}
+.drop-down-from {
+    width: 150px;
+    height: 130px;
+    border: 2px solid black;
+    border-radius: 10px;
+    transition: opacity 0.5s ease;
+    opacity: 0;
+    display: grid;
+    margin-left: 130px;
+    margin-top: -157px;
+}
+.drop-down-from span {
+    margin-left: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+.drop-down-to {
+    width: 150px;
+    height: 130px;
+    border: 2px solid black;
+    border-radius: 10px;
+    display: grid;
+    transition: opacity 0.5s ease;
+    opacity: 0;
+    margin-top: -157px;
+    margin-left: 10px;
+}
+.drop-down-to span {
+    cursor: pointer;
+    margin-left: 10px;
+    margin-top: 10px;
+}
+.drop-down-from.show {
+    opacity: 1;
+}
+.drop-down-to.show {
+    opacity: 1;
+}
+.drop-down {
+    display: flex;
+}
+.final-answer {
+    margin-top: -60px;
+    margin-left: 150px;
+    color: black;
+    font-size: 20px;
+}
